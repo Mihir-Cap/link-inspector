@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Link Inspector</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="page">
+    <div class="card">
+      <h1>Link Inspector</h1>
+      <p class="subtle">
+        Paste a forwarded link and inspect it before opening. This runs a safe server-side preview and risk check.
+      </p>
+
+      <form id="inspect-form" class="form">
+        <label for="url-input">Paste link</label>
+        <input
+          id="url-input"
+          type="text"
+          placeholder="https://example.com or forwarded link"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button id="inspect-btn" type="submit">Inspect</button>
+      </form>
+
+      <div id="status" class="status hidden"></div>
+    </div>
+
+    <div id="result-area" class="hidden">
+      <div class="card verdict-card">
+        <div class="verdict-row">
+          <div>
+            <div id="verdict-badge" class="badge">—</div>
+            <h2 id="verdict-title">No link inspected yet</h2>
+          </div>
+          <div class="score-box">
+            <div class="score-label">Risk score</div>
+            <div id="risk-score" class="score-value">—</div>
+          </div>
+        </div>
+        <p id="verdict-note" class="subtle"></p>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Link details</h3>
+          <div class="kv"><span>Input URL</span><code id="input-url">—</code></div>
+          <div class="kv"><span>Final URL</span><code id="final-url">—</code></div>
+          <div class="kv"><span>Initial domain</span><code id="initial-domain">—</code></div>
+          <div class="kv"><span>Final domain</span><code id="final-domain">—</code></div>
+          <div class="kv"><span>Redirects</span><code id="redirect-count">—</code></div>
+        </div>
+
+        <div class="card">
+          <h3>Preview</h3>
+          <div id="preview-image-wrap" class="preview-image-wrap hidden">
+            <img id="preview-image" alt="Preview image" />
+          </div>
+          <div class="kv"><span>Title</span><code id="meta-title">—</code></div>
+          <div class="kv"><span>Description</span><code id="meta-description">—</code></div>
+          <div class="kv"><span>Open Graph title</span><code id="og-title">—</code></div>
+          <div class="kv"><span>Open Graph description</span><code id="og-description">—</code></div>
+          <div class="kv"><span>Canonical</span><code id="canonical-url">—</code></div>
+        </div>
+
+        <div class="card">
+          <h3>Checks</h3>
+          <div id="checks-list" class="checks"></div>
+        </div>
+
+        <div class="card">
+          <h3>Content preview</h3>
+          <pre id="content-preview" class="preview-box">—</pre>
+        </div>
+
+        <div class="card">
+          <h3>Redirect chain</h3>
+          <div id="redirect-chain" class="chain"></div>
+        </div>
+
+        <div class="card">
+          <h3>Security headers</h3>
+          <div id="security-headers" class="checks"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
